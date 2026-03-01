@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:08.400
+Dave Egan: Monday morning, new month. Let's set up the week. Mike, you've got the rate sensitivity work?
+
+00:00:08.800 --> 00:00:24.600
+Mike Torres: I do. I sent the full analysis to everyone at 7 AM but let me walk through the headlines. I stress tested our top 15 positions against a 50 basis point move in the 10-year — which would take us from 4.67 to 5.17. That's not my base case but it's within the range of outcomes if inflation stays sticky.
+
+00:00:25.000 --> 00:00:40.200
+Mike Torres: The results are sobering. A 50 basis point rate shock costs us approximately 5.8 percent on the total portfolio. The biggest losers are NVIDIA at negative 9 percent, Vertiv at negative 11, and Lilly at negative 8. The concentration in high-multiple AI names means our rate sensitivity is about 1.5 times the benchmark. We're effectively running a leveraged bet on rates not going higher from here.
+
+00:00:40.600 --> 00:00:50.400
+Mike Torres: My recommendation is to build a rates hedge in addition to the equity hedge. We could buy TLT puts or short 10-year futures to offset some of the duration exposure in our equity book. The cost would be about 25 basis points per quarter.
+
+00:00:50.800 --> 00:01:00.600
+Dave Egan: Mike, this is excellent work and I appreciate the wake-up call. The 1.5x rate sensitivity is higher than I expected. Jen, what do you think about the rates hedge?
+
+00:01:01.000 --> 00:01:10.200
+Jen Park: I think it's prudent. We've been thinking about risk primarily through the equity lens — sector concentration, single name exposure. But rate sensitivity is the hidden risk that could hit everything at once. I'd support the TLT puts as a hedge. Let me price it out today.
+
+00:01:10.600 --> 00:01:22.400
+Jen Park: On the equity side, our AI concentration closed Friday at 32.3 percent, just above the ceiling Dave set. With Constellation still building, we need to trim somewhere. My candidates are Eaton, where we're up 22 percent and the valuation is getting stretched at 35 times, or Vertiv where the rate sensitivity is highest.
+
+00:01:22.800 --> 00:01:30.600
+Dave Egan: Let's trim Eaton by 75 basis points. I'd rather keep Vertiv because of the direct AI infrastructure exposure. Eaton is more of a general electrification play and has less upside from here.
+
+00:01:31.000 --> 00:01:42.400
+Sarah Chen: Novo Nordisk reported Saturday before the European open. Revenue missed by 3 percent. Ozempic growth decelerated to 28 percent from 35 percent last quarter. Wegovy in the US actually declined sequentially for the first time due to supply issues and formulary changes.
+
+00:01:42.800 --> 00:01:54.600
+Sarah Chen: This is very bullish for Lilly. Novo is stumbling and Lilly is gaining share. The GLP-1 market is growing but Lilly is capturing a disproportionate share of that growth. I'm now even more confident in the 3.5 billion estimate for Thursday. I'd actually push it to 3.6 based on the share shift dynamics.
+
+00:01:55.000 --> 00:02:06.400
+Tom Bradley: Turning to tomorrow night — Alphabet and AMD both report after the close. For Alphabet, the key metric is cloud growth. Google Cloud was at 35 percent growth last quarter. If they maintain that or accelerate, it confirms the broad-based cloud AI investment cycle across all three hyperscalers.
+
+00:02:06.800 --> 00:02:18.600
+Tom Bradley: The risk for Alphabet is search. There's growing concern that AI assistants and chatbots are eroding search query growth. If search revenue misses even by 1 percent, the narrative around AI cannibalization of Google's core business could take hold. It's a knife-edge setup.
+
+00:02:19.000 --> 00:02:28.400
+Tom Bradley: AMD — consensus expects data center GPU revenue of 4.2 billion. They've been gaining share from NVIDIA in the inference market specifically. If they can show progress on their MI350 roadmap and give a strong Q1 guide, the stock has room to run.
+
+00:02:28.800 --> 00:02:40.600
+Rachel Kim: I've been doing some work on the AI assistant market that's relevant to the Alphabet search question. Based on the latest app download data, ChatGPT, Claude, and Gemini collectively had about 180 million monthly active users in December. That's up from 120 million in September. Web search queries have actually declined by about 2 percent year over year for the first time ever. It's early but the trend is real.
+
+00:02:41.000 --> 00:02:48.200
+Dave Egan: Rachel, that's very relevant. Can you put together a brief on the search disruption thesis? I want the team to have that context going into the Alphabet print.
+
+00:02:48.600 --> 00:02:58.400
+Dave Egan: Action items — Jen trims Eaton 75 bps today and prices the TLT put hedge. Tom on watch for GOOGL and AMD tomorrow night. Rachel, search disruption brief by end of day. Sarah, prep the Lilly trading plan for Thursday's print. Good Monday everyone.

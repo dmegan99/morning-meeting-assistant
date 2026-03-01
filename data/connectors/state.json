@@ -1,0 +1,20 @@
+{
+  "irnet": {
+    "name": "IRNET Research",
+    "description": "Internal research reports published by the team",
+    "enabled": true,
+    "icon": "📝"
+  },
+  "broker_research": {
+    "name": "Broker Research",
+    "description": "Sell-side analyst reports from major banks",
+    "enabled": true,
+    "icon": "🏦"
+  },
+  "bloomberg": {
+    "name": "Bloomberg Data",
+    "description": "Market prices, charts, and financial data",
+    "enabled": true,
+    "icon": "📈"
+  }
+}

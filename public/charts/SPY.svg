@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280">
+  <rect width="640" height="280" fill="#13141a" rx="8"/>
+  <text x="55" y="20" fill="#e8e9ed" font-size="14" font-weight="600" font-family="system-ui">S&amp;P 500 (SPY) — $679.55</text>
+  <polyline points="55.0,157.3 78.0,168.5 100.9,217.6 123.9,178.8 146.8,150.0 169.8,134.9 192.7,116.7 215.7,137.0 238.6,102.5 261.6,81.6 284.5,64.2 307.5,52.4 330.5,54.5 353.4,56.6 376.4,55.2 399.3,53.9 422.3,57.7 445.2,52.4 468.2,55.8 491.1,60.1 514.1,57.3 537.0,54.6 560.0,64.8" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="560.0" cy="64.8" r="3" fill="#10b981"/>
+</svg>

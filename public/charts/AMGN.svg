@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280">
+  <rect width="640" height="280" fill="#13141a" rx="8"/>
+  <text x="55" y="20" fill="#e8e9ed" font-size="14" font-weight="600" font-family="system-ui">AMGN — $248.60</text>
+  <text x="560" y="20" text-anchor="end" fill="#7c7e85" font-size="10" font-family="system-ui">12-Month vs S&amp;P 500</text>
+  <line x1="55" y1="195.2" x2="560" y2="195.2" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="195.2" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">-11%</text>
+  <line x1="55" y1="149.1" x2="560" y2="149.1" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="149.1" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">0%</text>
+  <line x1="55" y1="103.0" x2="560" y2="103.0" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="103.0" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">+11%</text>
+  <line x1="55" y1="56.9" x2="560" y2="56.9" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="56.9" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">+22%</text>
+  <polyline points="55.0,149.1 78.0,159.6 100.9,205.5 123.9,169.2 146.8,142.2 169.8,128.2 192.7,111.1 215.7,130.1 238.6,97.8 261.6,78.2 284.5,62.0 307.5,51.0 330.5,53.0 353.4,54.9 376.4,53.6 399.3,52.4 422.3,55.9 445.2,51.0 468.2,54.2 491.1,58.2 514.1,55.6 537.0,53.0 560.0,62.5" fill="none" stroke="#4a4d56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="55.0,149.1 78.0,167.1 100.9,181.5 123.9,163.1 146.8,143.8 169.8,152.7 192.7,163.1 215.7,177.0 238.6,171.8 261.6,181.4 284.5,191.4 307.5,199.5 330.5,197.1 353.4,199.1 376.4,201.1 399.3,202.7 422.3,204.7 445.2,199.5 468.2,202.5 491.1,205.6 514.1,208.9 537.0,213.7 560.0,219.0" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="560.0" cy="219.0" r="3" fill="#6366f1"/>
+  <circle cx="560.0" cy="62.5" r="3" fill="#4a4d56"/>
+  <text x="568" y="219.0" fill="#6366f1" font-size="10" dy="3" font-weight="600">-16.7%</text>
+  <text x="568" y="62.5" fill="#7c7e85" font-size="10" dy="3">SPY +20.7%</text>
+  <text x="55.0" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Feb 25</text>
+  <text x="146.8" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Jun 25</text>
+  <text x="238.6" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Oct 25</text>
+  <text x="330.5" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Jan 26</text>
+  <text x="422.3" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Jan 26</text>
+  <text x="514.1" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Feb 26</text>
+</svg>

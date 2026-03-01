@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280">
+  <rect width="640" height="280" fill="#13141a" rx="8"/>
+  <text x="55" y="20" fill="#e8e9ed" font-size="14" font-weight="600" font-family="system-ui">NVO — $106.20</text>
+  <text x="560" y="20" text-anchor="end" fill="#7c7e85" font-size="10" font-family="system-ui">12-Month vs S&amp;P 500</text>
+  <line x1="55" y1="238.8" x2="560" y2="238.8" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="238.8" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">-22%</text>
+  <line x1="55" y1="193.2" x2="560" y2="193.2" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="193.2" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">-11%</text>
+  <line x1="55" y1="147.7" x2="560" y2="147.7" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="147.7" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">0%</text>
+  <line x1="55" y1="102.1" x2="560" y2="102.1" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="102.1" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">+11%</text>
+  <line x1="55" y1="56.6" x2="560" y2="56.6" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="56.6" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">+22%</text>
+  <polyline points="55.0,147.7 78.0,158.0 100.9,203.4 123.9,167.6 146.8,140.9 169.8,127.0 192.7,110.1 215.7,128.9 238.6,97.0 261.6,77.7 284.5,61.7 307.5,50.7 330.5,52.7 353.4,54.6 376.4,53.3 399.3,52.1 422.3,55.6 445.2,50.7 468.2,53.9 491.1,57.8 514.1,55.3 537.0,52.8 560.0,62.1" fill="none" stroke="#4a4d56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="55.0,147.7 78.0,166.5 100.9,198.0 123.9,179.3 146.8,157.4 169.8,141.9 192.7,123.8 215.7,147.5 238.6,116.1 261.6,134.3 284.5,154.1 307.5,179.3 330.5,173.5 353.4,175.4 376.4,179.3 399.3,183.2 422.3,187.0 445.2,179.3 468.2,191.5 491.1,198.6 514.1,205.7 537.0,210.9 560.0,219.3" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="560.0" cy="219.3" r="3" fill="#6366f1"/>
+  <circle cx="560.0" cy="62.1" r="3" fill="#4a4d56"/>
+  <text x="568" y="219.3" fill="#6366f1" font-size="10" dy="3" font-weight="600">-17.3%</text>
+  <text x="568" y="62.1" fill="#7c7e85" font-size="10" dy="3">SPY +20.7%</text>
+  <text x="55.0" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Feb 25</text>
+  <text x="146.8" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Jun 25</text>
+  <text x="238.6" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Oct 25</text>
+  <text x="330.5" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Jan 26</text>
+  <text x="422.3" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Jan 26</text>
+  <text x="514.1" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Feb 26</text>
+</svg>

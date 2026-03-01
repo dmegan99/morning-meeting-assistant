@@ -1,0 +1,11 @@
+{
+  "action_followup": {
+    "enabled": true
+  },
+  "investment_memo": {
+    "enabled": true
+  },
+  "weekly_digest": {
+    "enabled": true
+  }
+}

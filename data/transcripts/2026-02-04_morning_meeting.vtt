@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:02.400 --> 00:00:08.800
+Dave Egan: Big night. Alphabet and AMD both reported. Tom, give us the rundown.
+
+00:00:09.200 --> 00:00:26.400
+Tom Bradley: Alphabet first, and this one is nuanced. Total revenue 95.4 billion versus 93.8 consensus — a beat. Google Cloud grew 38 percent to 12.1 billion, which is the best cloud growth number across all three hyperscalers this quarter. So the cloud AI story is fully intact and actually accelerating at Google.
+
+00:00:26.800 --> 00:00:42.600
+Tom Bradley: But — and this is the big story — search revenue came in at 54.2 billion versus 55.8 consensus. That's the first search miss in six quarters. On the call, Sundar acknowledged that AI assistants are creating what he called a complementary discovery channel. He framed it positively but the market is reading through that. Search queries are declining and Google knows it.
+
+00:00:43.000 --> 00:00:54.400
+Tom Bradley: The stock is down 3.8 percent pre-market. Cloud strength versus search weakness is creating a tug of war. My take is the market will eventually separate these two businesses in its valuation — cloud at a premium, search at a discount — but that repricing takes time.
+
+00:00:54.800 --> 00:01:06.600
+Lisa Huang: This is the search disruption thesis playing out in real time. Rachel's data from Monday showed global search query declines for the first time. Now we have Alphabet confirming it in their financials. I think this is the beginning of a multi-year trend. AI assistants will continue to take share from traditional search, especially for commercial queries where Google makes most of its money.
+
+00:01:07.000 --> 00:01:16.400
+Lisa Huang: The implication for our portfolio is interesting. Google Cloud benefits from AI but Google Search gets disrupted by AI. It's the same technology helping one business and hurting another within the same company. For pure-play cloud beneficiaries like AWS and Azure, there's no offsetting headwind.
+
+00:01:16.800 --> 00:01:24.200
+Rachel Kim: If I can add — I pulled the latest comScore data this morning. Bing's market share actually ticked up to 11.2 percent from 10.4 last quarter. That's the Microsoft Copilot integration driving direct search share gains. So Google is losing on two fronts — overall search demand declining and share shifting to Bing.
+
+00:01:24.600 --> 00:01:34.400
+Dave Egan: Rachel, great work connecting these dots. The search disruption thesis is now a confirmed trend, not just a theory. Let's keep our Alphabet position as-is — the cloud business justifies the valuation — but I want us to stop viewing it as a core AI beneficiary. It's a mixed story at best.
+
+00:01:34.800 --> 00:01:46.600
+Tom Bradley: AMD now. This was clean. Revenue 7.8 billion versus 7.5 consensus. Data center segment was 4.5 billion, up 38 percent year over year. The MI350 is ramping well and they highlighted three new hyperscaler design wins for inference workloads. Lisa Su guided Q1 data center revenue to 4.8 billion which is above street.
+
+00:01:47.000 --> 00:01:56.400
+Tom Bradley: The stock is up 6 percent pre-market. This confirms that the AI GPU market is big enough for multiple winners. AMD taking share in inference doesn't necessarily mean NVIDIA loses — the pie is growing faster than share is shifting. But it does mean AMD is becoming a legitimate second player in the AI data center.
+
+00:01:56.800 --> 00:02:06.600
+Dave Egan: Tom, should we be adding AMD to the portfolio? We've had it on the watchlist but never pulled the trigger.
+
+00:02:07.000 --> 00:02:18.400
+Tom Bradley: I think so, but sizing matters. At 48 times forward earnings, it's not cheap. I'd start with a 1 percent position and add on dips. The inference market is where the growth is going to be in 2026 and AMD has the right product at the right time. But we need to be mindful of adding yet another AI semiconductor name when concentration is already high.
+
+00:02:18.800 --> 00:02:28.600
+Mike Torres: I want to push back on adding more AI exposure. Every meeting we talk about concentration risk and then we find reasons to add more. We've trimmed Eaton by 75 basis points and replaced it with Constellation at 2 percent. That's a net add. Now we're talking about AMD at 1 percent. We're not actually reducing concentration, we're rotating within it.
+
+00:02:29.000 --> 00:02:38.400
+Mike Torres: The 10-year is at 4.71. My rate sensitivity analysis showed we lose 5.8 percent of portfolio value on a 50 basis point shock. Adding AMD makes that number worse, not better. I think we need a serious discussion about what our actual risk limits are.
+
+00:02:38.800 --> 00:02:50.600
+Jen Park: Mike is right and I want to support his point with data. Our AI infrastructure allocation is currently 31.4 percent. Adding AMD at 1 percent takes us to 32.4, back above the ceiling. To stay within limits, we'd need to sell something else. The question is what.
+
+00:02:51.000 --> 00:03:02.400
+Dave Egan: Fair. Let's do this — we fund the AMD position by trimming our Meta position by 1 percent. Meta's capex guidance was good for the infrastructure names but the stock itself is rangebound at these levels. That keeps us concentration neutral. Mike, does that address your concern?
+
+00:03:02.800 --> 00:03:08.600
+Mike Torres: It's better. I'd still prefer we were at 28 percent not 32 but I understand the fundamental case for these names. I just want us to be honest about the risk we're taking.
+
+00:03:09.000 --> 00:03:20.400
+Dave Egan: I appreciate the pushback Mike. That's your job and you're doing it well. The GDP and ECI data have validated your macro concerns and the TLT hedge was the right call. Let's keep the dialogue honest. Action items — Jen execute the Meta trim and AMD entry. Tom, write up the formal AMD thesis. Lisa, start tracking Google search revenue as a leading indicator for the AI disruption theme. See everyone tomorrow.

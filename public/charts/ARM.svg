@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280">
+  <rect width="640" height="280" fill="#13141a" rx="8"/>
+  <text x="55" y="20" fill="#e8e9ed" font-size="14" font-weight="600" font-family="system-ui">ARM — $178.40</text>
+  <text x="560" y="20" text-anchor="end" fill="#7c7e85" font-size="10" font-family="system-ui">12-Month vs S&amp;P 500</text>
+  <line x1="55" y1="230.6" x2="560" y2="230.6" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="230.6" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">-28%</text>
+  <line x1="55" y1="187.4" x2="560" y2="187.4" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="187.4" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">-14%</text>
+  <line x1="55" y1="144.2" x2="560" y2="144.2" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="144.2" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">0%</text>
+  <line x1="55" y1="101.0" x2="560" y2="101.0" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="101.0" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">+14%</text>
+  <line x1="55" y1="57.8" x2="560" y2="57.8" stroke="#2a2d36" stroke-width="0.5"/>
+  <text x="47" y="57.8" text-anchor="end" fill="#7c7e85" font-size="10" dy="3">+28%</text>
+  <polyline points="55.0,144.2 78.0,151.9 100.9,185.7 123.9,159.0 146.8,139.1 169.8,128.8 192.7,116.2 215.7,130.2 238.6,106.4 261.6,92.0 284.5,80.1 307.5,71.9 330.5,73.4 353.4,74.8 376.4,73.9 399.3,73.0 422.3,75.6 445.2,71.9 468.2,74.3 491.1,77.3 514.1,75.3 537.0,73.5 560.0,80.5" fill="none" stroke="#4a4d56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="55.0,144.2 78.0,175.2 100.9,224.6 123.9,188.5 146.8,152.6 169.8,117.0 192.7,79.4 215.7,110.9 238.6,45.4 261.6,73.7 284.5,89.3 307.5,101.8 330.5,105.3 353.4,110.5 376.4,106.6 399.3,101.8 422.3,96.6 445.2,101.8 468.2,94.9 491.1,102.3 514.1,88.9 537.0,59.0 560.0,67.3" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="560.0" cy="67.3" r="3" fill="#6366f1"/>
+  <circle cx="560.0" cy="80.5" r="3" fill="#4a4d56"/>
+  <text x="568" y="67.3" fill="#6366f1" font-size="10" dy="3" font-weight="600">+24.9%</text>
+  <text x="568" y="80.5" fill="#7c7e85" font-size="10" dy="3">SPY +20.7%</text>
+  <text x="55.0" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Feb 25</text>
+  <text x="146.8" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Jun 25</text>
+  <text x="238.6" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Oct 25</text>
+  <text x="330.5" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Jan 26</text>
+  <text x="422.3" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Jan 26</text>
+  <text x="514.1" y="272" text-anchor="middle" fill="#7c7e85" font-size="10">Feb 26</text>
+</svg>

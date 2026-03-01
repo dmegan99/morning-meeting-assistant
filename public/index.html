@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Meeting Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f7f8fa;--surface:#fff;--border:#e8e9ed;--text:#1a1c21;--text-secondary:#7c7e85;--text-muted:#a0a2a8;--accent:#6366f1;--accent-light:rgba(99,102,241,0.08);--accent-glow:rgba(99,102,241,0.2);--green:#10b981;--green-light:rgba(16,185,129,0.08);--red:#ef4444;--red-light:rgba(239,68,68,0.08);--radius:14px;--radius-sm:10px;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+    .header{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+    .header-left{display:flex;align-items:center;gap:14px;}
+    .header-icon{width:36px;height:36px;background:var(--accent-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+    .header h1{font-size:18px;font-weight:700;letter-spacing:-0.02em;}
+    .header h1 span{color:var(--text-muted);font-weight:400;}
+    .pill{padding:6px 14px;border-radius:100px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;}
+    .pill-ok{background:var(--green-light);color:#059669;} .pill-warn{background:var(--red-light);color:var(--red);}
+    .container{max-width:1280px;margin:0 auto;padding:24px 32px;}
+    .section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:12px;}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+    .card-header{padding:16px 20px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+    .card-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;}
+    .card-title .count{background:var(--accent-light);color:var(--accent);padding:2px 10px;border-radius:100px;font-size:11px;font-weight:600;}
+    .card-body{padding:16px 20px 20px;} .card-body.no-pad{padding:0;}
+
+    /* Toggle cards (connectors + skills) */
+    .toggle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+    .toggle-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;transition:all 0.2s;}
+    .toggle-card.active{border-color:var(--green);background:var(--green-light);}
+    .toggle-card.skill-card.active{border-color:var(--accent);background:var(--accent-light);}
+    .toggle-left{display:flex;align-items:center;gap:12px;flex:1;min-width:0;}
+    .toggle-icon{font-size:22px;flex-shrink:0;}
+    .toggle-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .toggle-desc{font-size:11px;color:var(--text-secondary);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .toggle-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+    .toggle{position:relative;width:44px;height:24px;cursor:pointer;flex-shrink:0;}
+    .toggle input{opacity:0;width:0;height:0;}
+    .toggle .slider{position:absolute;inset:0;background:#cdd0d6;border-radius:24px;transition:0.2s;}
+    .toggle .slider:before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:0.2s;}
+    .toggle input:checked + .slider{background:var(--green);}
+    .skill-card .toggle input:checked + .slider{background:var(--accent);}
+    .toggle input:checked + .slider:before{transform:translateX(20px);}
+
+    .edit-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;color:var(--text-muted);transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+    .edit-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+    .btn{padding:7px 16px;border-radius:var(--radius-sm);border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:5px;}
+    .btn-primary{background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%);color:#fff;box-shadow:0 2px 8px var(--accent-glow);}
+    .btn-primary:hover{box-shadow:0 4px 16px var(--accent-glow);transform:translateY(-1px);}
+    .btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none;}
+    .btn-secondary{background:var(--surface);color:var(--text-secondary);border:1px solid var(--border);}
+    .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+    .btn-sm{padding:5px 12px;font-size:11px;}
+
+    .tabs{display:flex;border-bottom:1px solid var(--border);padding:0 20px;}
+    .tab{padding:10px 14px;font-size:12px;font-weight:500;color:var(--text-muted);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+    .tab.active{color:var(--accent);border-bottom-color:var(--accent);} .tab:hover{color:var(--text);}
+
+    .content-viewer{padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.75;color:var(--text);max-height:420px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;}
+    .content-viewer.dark{background:#1a1c23;color:#c8cad0;}
+    .markdown{font-family:'DM Sans',sans-serif;font-size:13px;}
+    .markdown h1{font-size:18px;margin:0 0 10px;font-weight:700;}
+    .markdown h2{font-size:15px;margin:14px 0 6px;font-weight:700;color:var(--accent);}
+    .markdown h3{font-size:13px;margin:10px 0 4px;font-weight:600;}
+    .markdown p{margin:0 0 6px;} .markdown strong{font-weight:600;}
+    .markdown hr{border:none;border-top:1px solid var(--border);margin:12px 0;}
+    .markdown table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:12px;}
+    .markdown th,.markdown td{padding:6px 10px;border:1px solid var(--border);text-align:left;}
+    .markdown th{background:#f9fafb;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.03em;color:var(--text-secondary);}
+    .markdown ul,.markdown ol{padding-left:18px;margin:4px 0 10px;} .markdown li{margin:2px 0;}
+    .markdown img{max-width:100%;height:auto;border-radius:8px;margin:8px 0;}
+
+    .transcript-item{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:1px solid #f3f4f6;transition:background 0.15s;}
+    .transcript-item:last-child{border-bottom:none;} .transcript-item:hover{background:#fafbfc;}
+    .transcript-info{display:flex;align-items:center;gap:10px;}
+    .transcript-icon{width:32px;height:32px;background:var(--accent-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+    .transcript-name{font-size:13px;font-weight:600;}
+    .transcript-meta{font-size:11px;color:var(--text-muted);margin-top:1px;}
+
+    .spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.6s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .empty{text-align:center;padding:36px 20px;color:var(--text-muted);}
+    .empty-icon{font-size:28px;margin-bottom:8px;} .empty-text{font-size:13px;line-height:1.5;}
+    .empty-path{font-family:'JetBrains Mono',monospace;font-size:11px;background:#f3f4f6;padding:3px 10px;border-radius:6px;display:inline-block;margin-top:6px;}
+    .result-banner{padding:12px 20px;border-radius:var(--radius);margin-bottom:20px;display:flex;align-items:center;gap:10px;font-size:13px;animation:slideDown 0.3s ease-out;}
+    .result-banner.success{background:var(--green-light);border:1px solid rgba(16,185,129,0.2);}
+    .result-banner.error{background:var(--red-light);border:1px solid rgba(239,68,68,0.2);}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+    .refresh-btn{background:none;border:none;cursor:pointer;font-size:14px;padding:4px;border-radius:6px;transition:background 0.15s;}
+    .refresh-btn:hover{background:#f3f4f6;}
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.2s;}
+    .modal{background:var(--surface);border-radius:var(--radius);padding:28px;width:560px;max-width:90vw;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2);}
+    .modal h2{font-size:18px;font-weight:700;margin-bottom:6px;}
+    .modal p{font-size:13px;color:var(--text-secondary);margin-bottom:16px;}
+    .modal textarea{width:100%;min-height:300px;padding:16px;border:none;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;background:#1a1c23;color:#c8cad0;border-radius:var(--radius-sm);resize:vertical;outline:none;box-sizing:border-box;}
+    .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    .collapsible-header{cursor:pointer;user-select:none;} .collapsible-header:hover{background:#fafbfc;}
+    .active-indicator{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:4px;vertical-align:middle;}
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <div class="header-icon">📊</div>
+    <h1>Morning Meeting Assistant <span>/ Cowork Demo</span></h1>
+  </div>
+  <div class="status-pills" id="statusPills"></div>
+</div>
+<div class="container">
+  <div id="resultBanner" style="display:none;"></div>
+
+  <!-- MAIN GRID -->
+  <div class="grid">
+    <!-- Left: Outputs -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="tabs" id="outputTabs" style="flex:1;">
+          <button class="tab active" onclick="showOutputTab('daily')">📝 Daily Summaries</button>
+          <button class="tab" onclick="showOutputTab('skill')">📊 Auto-Generated</button>
+        </div>
+      </div>
+      <div id="outputSubTabs" style="display:none;"></div>
+      <div class="card-body" id="outputContent">
+        <div class="empty"><div class="empty-icon">✨</div><div class="empty-text">Process transcripts to see daily summaries</div></div>
+      </div>
+    </div>
+    <!-- Right: Data files -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="tabs" id="dataTabs" style="flex:1;">
+          <button class="tab active" onclick="showDataTab('memory')">🧠 Memory</button>
+          <button class="tab" onclick="showDataTab('log')">📋 Log</button>
+          <button class="tab" onclick="showDataTab('instructions')">⚙️ Instructions</button>
+        </div>
+        <div id="editToolbar" style="display:none;padding-right:12px;gap:6px;align-items:center;">
+          <button class="btn btn-secondary btn-sm" id="editBtn" onclick="startEdit()">✏️ Edit</button>
+          <button class="btn btn-primary btn-sm" id="saveBtn" onclick="saveInstructions()" style="display:none;">Save</button>
+          <button class="btn btn-secondary btn-sm" id="cancelBtn" onclick="cancelEdit()" style="display:none;">Cancel</button>
+        </div>
+      </div>
+      <div class="card-body" id="dataContent" style="padding:0;">
+        <div class="content-viewer markdown" id="dataViewer"><div class="empty"><div class="empty-icon">🧠</div><div class="empty-text">Memory accumulates as meetings are processed</div></div></div>
+        <textarea id="dataEditor" style="display:none;width:100%;min-height:420px;padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;color:#c8cad0;background:#1a1c23;border:none;resize:vertical;outline:none;box-sizing:border-box;"></textarea>
+      </div>
+    </div>
+  </div>
+  <div style="height:24px;"></div>
+
+  <!-- CONNECTORS -->
+  <div class="section-label">🔌 Connectors — Data Sources</div>
+  <div class="toggle-grid" id="connGrid"></div>
+  <div style="height:20px;"></div>
+
+  <!-- SKILLS -->
+  <div class="section-label">🧩 Skills — Auto-Applied Capabilities</div>
+  <div class="toggle-grid" id="skillsGrid"></div>
+  <div style="height:24px;"></div>
+
+  <!-- TRANSCRIPTS (bottom) -->
+  <div class="card">
+    <div class="card-header collapsible-header" onclick="toggleTranscripts()">
+      <div class="card-title">📂 Transcripts <span class="count" id="transcriptCount">0</span></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="refresh-btn" onclick="event.stopPropagation();loadAll();" title="Refresh">🔄</button>
+        <span id="collapseIcon" style="font-size:12px;color:var(--text-muted);">▼</span>
+      </div>
+    </div>
+    <div class="card-body no-pad" id="transcriptList"></div>
+  </div>
+</div>
+<div id="modalContainer"></div>
+
+<script>
+let transcripts=[],outputs=[],skillOutputs=[],skills=[],connectors={};
+let processing=null;
+let currentDataTab="memory",currentOutputTab="daily",currentOutputFile=null,currentSkillOutputFile=null;
+let rawInstructionsContent="",transcriptsExpanded=true;
+
+async function api(u,o){return(await fetch(u,o)).json();}
+
+async function loadAll(){
+  const[status,trans,outs,sk,skOuts,conn]=await Promise.all([
+    api("/api/status"),api("/api/transcripts"),api("/api/outputs"),
+    api("/api/skills"),api("/api/skill_outputs"),api("/api/connectors")
+  ]);
+  document.getElementById("statusPills").innerHTML=`<div class="pill ${status.apiKeyConfigured?'pill-ok':'pill-warn'}">${status.apiKeyConfigured?'✓':'✗'} API Key</div>`;
+  transcripts=trans;outputs=outs;skills=sk;skillOutputs=skOuts;connectors=conn;
+  renderConnectors();renderSkills();renderTranscripts();renderOutputs();loadDataTab(currentDataTab);
+}
+
+// ─── Connectors ──────────────────────────────────────
+function renderConnectors(){
+  const g=document.getElementById("connGrid");
+  const order=["bloomberg","irnet","broker_research"];
+  g.innerHTML=order.map(id=>{
+    const c=connectors[id];if(!c)return"";
+    return`<div class="toggle-card ${c.enabled?'active':''}">
+      <div class="toggle-left"><span class="toggle-icon">${c.icon}</span><div><div class="toggle-name">${c.name}</div><div class="toggle-desc">${c.description}</div></div></div>
+      <label class="toggle"><input type="checkbox" ${c.enabled?'checked':''} onchange="toggleConn('${id}')"><span class="slider"></span></label>
+    </div>`;
+  }).join("");
+}
+
+async function toggleConn(id){
+  await api(`/api/connectors/${id}/toggle`,{method:"POST"});
+  const conn=await api("/api/connectors");connectors=conn;renderConnectors();
+  showBanner("success",`${connectors[id].name} ${connectors[id].enabled?'connected':'disconnected'}`);
+}
+
+// ─── Skills (auto-capabilities) ─────────────────────
+function renderSkills(){
+  const g=document.getElementById("skillsGrid");
+  if(!skills.length){g.innerHTML='<div class="empty"><div class="empty-text">No skills found</div></div>';return;}
+  const icons={weekly_digest:"📊",action_followup:"✅",investment_memo:"📈"};
+  const triggers={weekly_digest:"Auto-runs on Fridays",action_followup:"Auto-runs every meeting",investment_memo:"Auto-runs for deeply discussed companies"};
+  g.innerHTML=skills.map(s=>`
+    <div class="toggle-card skill-card ${s.enabled?'active':''}">
+      <div class="toggle-left"><span class="toggle-icon">${icons[s.id]||'🧩'}</span>
+        <div><div class="toggle-name">${s.name}</div><div class="toggle-desc">${triggers[s.id]||s.purpose}</div></div>
+      </div>
+      <div class="toggle-right">
+        <button class="edit-btn" onclick="event.stopPropagation();openEditSkill('${s.id}')">✏️</button>
+        <label class="toggle"><input type="checkbox" ${s.enabled?'checked':''} onchange="toggleSkill('${s.id}')"><span class="slider"></span></label>
+      </div>
+    </div>`).join("");
+}
+
+async function toggleSkill(id){
+  await api(`/api/skills/${id}/toggle`,{method:"POST"});
+  skills=await api("/api/skills");renderSkills();
+  const sk=skills.find(s=>s.id===id);
+  showBanner("success",`${sk.name} ${sk.enabled?'enabled — will auto-apply during processing':'disabled'}`);
+}
+
+async function openEditSkill(id){
+  const d=await api(`/api/skills/${id}`);
+  document.getElementById("modalContainer").innerHTML=`
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal">
+      <h2>Edit Skill Definition</h2>
+      <p>This defines what the orchestrator produces when this skill is active.</p>
+      <textarea id="skillEditor">${escapeHtml(d.content||'')}</textarea>
+      <div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSkill('${id}')">Save</button></div>
+    </div></div>`;
+}
+async function saveSkill(id){
+  const c=document.getElementById("skillEditor").value;
+  const r=await api(`/api/skills/${id}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:c})});
+  closeModal();r.success?showBanner("success","Skill saved"):showBanner("error",r.error||"Failed");loadAll();
+}
+function closeModal(){document.getElementById("modalContainer").innerHTML="";}
+
+// ─── Output Tabs ─────────────────────────────────────
+function showOutputTab(tab){
+  currentOutputTab=tab;document.querySelectorAll("#outputTabs .tab").forEach(t=>t.classList.remove("active"));
+  event.target.classList.add("active");renderOutputs();
+}
+
+function renderOutputs(){
+  const sub=document.getElementById("outputSubTabs"),el=document.getElementById("outputContent");
+  if(currentOutputTab==="daily"){
+    if(!outputs.length){sub.style.display="none";el.innerHTML='<div class="empty"><div class="empty-icon">✨</div><div class="empty-text">Process transcripts to see daily summaries</div></div>';return;}
+    if(!currentOutputFile||!outputs.find(o=>o.filename===currentOutputFile))currentOutputFile=outputs[0].filename;
+    sub.style.display="flex";sub.className="tabs";
+    sub.innerHTML=outputs.map(o=>{const l=o.filename.replace("_morning_meeting.md","");
+      return`<button class="tab ${o.filename===currentOutputFile?'active':''}" onclick="currentOutputFile='${o.filename}';document.querySelectorAll('#outputSubTabs .tab').forEach(t=>t.classList.remove('active'));this.classList.add('active');loadFile('/api/outputs/${o.filename}')">${l}</button>`;
+    }).join("");loadFile(`/api/outputs/${currentOutputFile}`);
+  }else{
+    if(!skillOutputs.length){sub.style.display="none";el.innerHTML='<div class="empty"><div class="empty-icon">📊</div><div class="empty-text">Auto-generated outputs (weekly digests, memos) appear here</div></div>';return;}
+    if(!currentSkillOutputFile||!skillOutputs.find(o=>o.filename===currentSkillOutputFile))currentSkillOutputFile=skillOutputs[0].filename;
+    sub.style.display="flex";sub.className="tabs";
+    sub.innerHTML=skillOutputs.map(o=>{const l=o.filename.replace(".md","").replace(/^\d{4}-\d{2}-\d{2}_/,"").replace(/_/g," ");
+      return`<button class="tab ${o.filename===currentSkillOutputFile?'active':''}" onclick="currentSkillOutputFile='${o.filename}';document.querySelectorAll('#outputSubTabs .tab').forEach(t=>t.classList.remove('active'));this.classList.add('active');loadFile('/api/skill_outputs/${o.filename}')">${l}</button>`;
+    }).join("");loadFile(`/api/skill_outputs/${currentSkillOutputFile}`);
+  }
+}
+
+async function loadFile(url){
+  const d=await api(url);
+  document.getElementById("outputContent").innerHTML=`<div class="content-viewer markdown">${renderMarkdown(d.content)}</div>`;
+}
+
+// ─── Data Tabs ───────────────────────────────────────
+async function showDataTab(tab){
+  currentDataTab=tab;cancelEdit();
+  document.querySelectorAll("#dataTabs .tab").forEach(t=>t.classList.remove("active"));
+  event.target.classList.add("active");
+  document.getElementById("editToolbar").style.display=tab==="instructions"?"flex":"none";
+  loadDataTab(tab);
+}
+async function loadDataTab(tab){
+  const v=document.getElementById("dataViewer"),e=document.getElementById("dataEditor");
+  const d=await api(`/api/${tab}`);
+  if(tab==="instructions")rawInstructionsContent=d.content||"";
+  v.style.display="block";e.style.display="none";
+  if(d.content&&d.content.trim()&&!d.content.includes("*No ")){
+    v.className=tab==="instructions"?"content-viewer dark":"content-viewer markdown";
+    v.innerHTML=tab==="instructions"?escapeHtml(d.content):renderMarkdown(d.content);
+  }else{
+    const ic={memory:"🧠",log:"📋",instructions:"⚙️"},ms={memory:"Memory accumulates as meetings are processed",log:"Running log builds over time",instructions:"Instructions file"};
+    v.className="content-viewer";v.innerHTML=`<div class="empty"><div class="empty-icon">${ic[tab]}</div><div class="empty-text">${ms[tab]}</div></div>`;
+  }
+}
+function startEdit(){
+  document.getElementById("dataViewer").style.display="none";
+  const e=document.getElementById("dataEditor");e.style.display="block";e.value=rawInstructionsContent;e.focus();
+  document.getElementById("editBtn").style.display="none";
+  document.getElementById("saveBtn").style.display="inline-flex";document.getElementById("cancelBtn").style.display="inline-flex";
+}
+function cancelEdit(){
+  document.getElementById("dataViewer").style.display="block";document.getElementById("dataEditor").style.display="none";
+  document.getElementById("editBtn").style.display="inline-flex";
+  document.getElementById("saveBtn").style.display="none";document.getElementById("cancelBtn").style.display="none";
+}
+async function saveInstructions(){
+  const c=document.getElementById("dataEditor").value;
+  const r=await api("/api/instructions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:c})});
+  if(r.success){showBanner("success","Instructions saved");rawInstructionsContent=c;cancelEdit();loadDataTab("instructions");}
+  else showBanner("error",r.error||"Failed");
+}
+
+// ─── Transcripts ─────────────────────────────────────
+function toggleTranscripts(){
+  transcriptsExpanded=!transcriptsExpanded;
+  document.getElementById("transcriptList").style.display=transcriptsExpanded?"block":"none";
+  document.getElementById("collapseIcon").textContent=transcriptsExpanded?"▼":"▶";
+}
+function renderTranscripts(){
+  const el=document.getElementById("transcriptList");
+  document.getElementById("transcriptCount").textContent=transcripts.length;
+  if(!transcripts.length){el.innerHTML='<div class="empty"><div class="empty-icon">📄</div><div class="empty-text">Drop .vtt files into</div><div class="empty-path">data/transcripts/</div></div>';return;}
+  const done=new Set(outputs.map(o=>o.filename.match(/(\d{4}-\d{2}-\d{2})/)?.[1]).filter(Boolean));
+  // Show active capabilities in process button tooltip
+  const activeConn=Object.entries(connectors).filter(([,c])=>c.enabled).map(([,c])=>c.name);
+  const activeSkills=skills.filter(s=>s.enabled).map(s=>s.name);
+  const activeList=[...activeConn,...activeSkills];
+  const activeTooltip=activeList.length?`Active: ${activeList.join(', ')}`:'No connectors or skills enabled';
+  el.innerHTML=transcripts.map(t=>{
+    const ok=t.date&&done.has(t.date),busy=processing===t.filename,kb=(t.size/1024).toFixed(1);
+    return`<div class="transcript-item"><div class="transcript-info"><div class="transcript-icon">${ok?'✅':'📄'}</div><div><div class="transcript-name">${t.filename}</div><div class="transcript-meta">${kb} KB · ${new Date(t.modified).toLocaleDateString()}</div></div></div>${busy?`<button class="btn btn-primary btn-sm" disabled><span class="spinner"></span> Processing…</button>`:ok?`<button class="btn btn-secondary btn-sm" onclick="processTranscript('${t.filename}')" title="${activeTooltip}">Reprocess</button>`:`<button class="btn btn-primary btn-sm" onclick="processTranscript('${t.filename}')" title="${activeTooltip}">▶ Process</button>`}</div>`;
+  }).join("");
+}
+async function processTranscript(f){
+  processing=f;renderTranscripts();hideBanner();
+  try{const r=await api("/api/process",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({filename:f})});
+    if(r.success){
+      let msg=`Processed → ${r.summaryFile}`;
+      if(r.weeklyDigestFile) msg+=` + Weekly Digest generated`;
+      showBanner("success",msg);
+    }else showBanner("error",r.error||"Failed");
+  }catch(e){showBanner("error",e.message);}
+  processing=null;await loadAll();
+}
+
+// ─── Helpers ─────────────────────────────────────────
+function showBanner(t,m){const e=document.getElementById("resultBanner");e.className=`result-banner ${t}`;e.innerHTML=`${t==='success'?'✅':'⚠️'} <span>${m}</span>`;e.style.display="flex";}
+function hideBanner(){document.getElementById("resultBanner").style.display="none";}
+
+function renderMarkdown(t){
+  if(!t)return"";let h=escapeHtml(t);
+  h=h.replace(/^### (.+)$/gm,'<h3>$1</h3>');h=h.replace(/^## (.+)$/gm,'<h2>$1</h2>');h=h.replace(/^# (.+)$/gm,'<h1>$1</h1>');
+  h=h.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');h=h.replace(/\*(.+?)\*/g,'<em>$1</em>');h=h.replace(/^---$/gm,'<hr>');
+  h=h.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,'<img src="$2" alt="$1"/>');
+  h=h.replace(/^(\|.+\|)\n(\|[-| :]+\|)\n((?:\|.+\|\n?)*)/gm,(m,hd,sp,bd)=>{
+    const hs=hd.split('|').filter(c=>c.trim()).map(c=>`<th>${c.trim()}</th>`).join('');
+    const rs=bd.trim().split('\n').map(r=>{const cs=r.split('|').filter(c=>c.trim()).map(c=>`<td>${c.trim()}</td>`).join('');return`<tr>${cs}</tr>`;}).join('');
+    return`<table><thead><tr>${hs}</tr></thead><tbody>${rs}</tbody></table>`;});
+  h=h.replace(/^- \[x\] (.+)$/gm,'<li style="list-style:none;color:var(--green);">☑ $1</li>');
+  h=h.replace(/^- \[ \] (.+)$/gm,'<li style="list-style:none;">☐ $1</li>');
+  h=h.replace(/^- (.+)$/gm,'<li>$1</li>');h=h.replace(/(<li>.*<\/li>)/gs,'<ul>$1</ul>');h=h.replace(/<\/ul>\s*<ul>/g,'');
+  h=h.replace(/^&gt; (.+)$/gm,'<blockquote style="border-left:3px solid var(--accent);padding-left:12px;color:var(--text-secondary);margin:8px 0;">$1</blockquote>');
+  h=h.replace(/^(?!<[hubltoiq])(.+)$/gm,'<p>$1</p>');return h;
+}
+function escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+
+loadAll();setInterval(loadAll,15000);
+</script>
+</body>
+</html>
